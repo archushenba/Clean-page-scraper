@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-cleanpage-popup="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanPage Scraper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../icons/icon-48.png" alt="" class="brand-icon" width="20" height="20" />
+        <span class="brand-name">CleanPage</span>
+        <span class="badge">NO-SEO</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="mode-switch" role="group" aria-label="Scrape mode">
+          <button id="modeUrlBtn" class="mode-btn active" data-mode="url" title="Deterministic URL fetch (identical across Chrome and Edge)">URL</button>
+          <button id="modeLiveBtn" class="mode-btn" data-mode="live" title="Live rendered tab DOM (for SPAs and logged-in pages)">Live</button>
+        </div>
+        <button id="rescrapeBtn" class="icon-btn" title="Re-scrape" aria-label="Re-scrape">
+          ↻
+        </button>
+      </div>
+    </header>
+
+    <form id="urlForm" class="url-bar">
+      <input
+        id="urlInput"
+        class="url-input"
+        type="url"
+        placeholder="https://example.com/article"
+        spellcheck="false"
+        autocomplete="off"
+        aria-label="Target URL"
+      />
+      <button type="submit" id="scrapeUrlBtn" class="url-go-btn">Scrape</button>
+    </form>
+
+    <section class="meta-card" id="metaCard">
+      <h1 class="page-title" id="pageTitle">Scanning page…</h1>
+      <div class="meta-stats" id="metaStats">
+        <span id="domainBadge" class="pill">—</span>
+        <span id="siteVerifyBadge" class="stat hidden" title=""></span>
+        <span id="wordStat" class="stat">—</span>
+        <span id="readStat" class="stat">—</span>
+        <span id="noiseStat" class="stat stat-accent">—</span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Output format">
+      <button class="tab active" data-tab="reader" role="tab" aria-selected="true">Reader</button>
+      <button class="tab" data-tab="markdown" role="tab" aria-selected="false">Markdown</button>
+      <button class="tab" data-tab="text" role="tab" aria-selected="false">Text</button>
+      <button class="tab" data-tab="json" role="tab" aria-selected="false">JSON</button>
+      <button class="tab" data-tab="prompt" role="tab" aria-selected="false">AI Prompt</button>
+    </nav>
+
+    <main class="viewport" id="viewport">
+      <div id="loadingState" class="status-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Extracting clean content…</p>
+      </div>
+
+      <div id="errorState" class="status-box hidden" role="alert">
+        <p class="error-title" id="errorTitle">Unable to scrape this page</p>
+        <p class="error-msg" id="errorMsg"></p>
+      </div>
+
+      <article id="readerView" class="reader-view hidden"></article>
+      <pre id="codeView" class="code-view hidden"></pre>
+      <section id="promptView" class="prompt-view hidden">
+        <div class="preset-bar" role="group" aria-label="AI task preset">
+          <span class="preset-label">Task:</span>
+          <button type="button" class="preset-btn active" data-preset="rewrite">Rewrite</button>
+          <button type="button" class="preset-btn" data-preset="grammar">Grammar</button>
+          <button type="button" class="preset-btn" data-preset="expand">Expand</button>
+          <button type="button" class="preset-btn" data-preset="summarize">Summarize</button>
+        </div>
+        <pre id="promptPreview" class="code-view prompt-preview"></pre>
+        <div class="seo-guard">
+          <div class="seo-guard-header">
+            <span class="seo-guard-title">SEO Guard — Verify AI Output</span>
+            <div class="seo-guard-actions">
+              <button type="button" id="verifySeoBtn" class="btn-mini btn-mini-primary">Verify SEO</button>
+              <button type="button" id="clearVerifyBtn" class="btn-mini">Clear</button>
+            </div>
+          </div>
+          <textarea
+            id="aiOutputInput"
+            class="seo-guard-input"
+            rows="4"
+            placeholder="Paste AI edited output here to verify original Title, Meta, Keywords & Headings were not changed..."
+            spellcheck="false"
+          ></textarea>
+          <div id="seoVerifyResult" class="seo-verify-result hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button id="copyBtn" class="btn btn-primary" disabled>
+        Copy Markdown
+      </button>
+      <div class="export-group">
+        <button class="btn btn-secondary export-btn" data-format="md" title="Download Markdown (.md)" disabled>.md</button>
+        <button class="btn btn-secondary export-btn" data-format="txt" title="Download Plain Text (.txt)" disabled>.txt</button>
+        <button class="btn btn-secondary export-btn" data-format="json" title="Download JSON (.json)" disabled>.json</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../shared/browser-api.js"></script>
+  <script src="../content/extractor.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
